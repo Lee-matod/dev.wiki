@@ -9,10 +9,8 @@ In this page, you'll find a list of all the commands available, some example use
 ## command list
 ### dev
 Root command for the dev extension.
-![dev](https://user-images.githubusercontent.com/89663192/202030667-8c3d4e0f-f64a-4248-9f76-a429ea813468.png)
 > #### dev bot
 > Get a briefing on some bot information.  
-> ![dev_bot](https://user-images.githubusercontent.com/89663192/202030730-6430f941-3fcb-46ae-93e1-6484326817a4.png)
 >> #### dev bot close
 >> Close the bot.
 >
@@ -24,7 +22,6 @@ Root command for the dev extension.
 >
 >> #### dev bot perms|permissions
 >> Show which permissions the bot has.  
->> ![dev_bot_perms](https://user-images.githubusercontent.com/89663192/202030832-f4ba931a-37fb-49d8-b137-9f212d982c04.png)
 >
 >> #### dev bot reload
 >> Reload all or a specific set of bot cogs.
