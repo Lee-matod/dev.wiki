@@ -1,5 +1,3 @@
-# dev API
-
 There are a lot of functions and classes that are used within this extension to facilitate the execution of certain 
 tasks. This page focuses on documenting the numerous features that are included in the dev extension, so you can 
 implement them in your own code if you'd like to.
@@ -172,10 +170,10 @@ async def check():
 await ctx.send("Would you like to continue?", view=BoolInput(ctx.author, check))
 ```
 ### Parameters
-- author(Union[types.User), 
+- author(Union[types.User]), 
 [int](https://docs.python.org/3/library/functions.html#int)]) – The author of the message. It can be either their ID 
 or Discord object.
-- func\(Optional\[Callable\[\[\], Any\]\]\) – The function that should get called if the user clicks on the "Yes" button. 
+- func(Optional[Callable[[], Any]]) – The function that should get called if the user clicks on the "Yes" button. 
 This function cannot have arguments.
 
 ***
