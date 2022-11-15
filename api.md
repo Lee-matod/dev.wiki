@@ -170,10 +170,10 @@ async def check():
 await ctx.send("Would you like to continue?", view=BoolInput(ctx.author, check))
 ```
 ### Parameters
-- author(Union[types.User]), 
+- author(Union[types.User, 
 [int](https://docs.python.org/3/library/functions.html#int)]) – The author of the message. It can be either their ID 
 or Discord object.
-- func(Optional[Callable[[], Any]]) – The function that should get called if the user clicks on the "Yes" button. 
+- func(Optional[Callable[​[], Any]]) – The function that should get called if the user clicks on the "Yes" button. 
 This function cannot have arguments.
 
 ***
