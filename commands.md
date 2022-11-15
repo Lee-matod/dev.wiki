@@ -1,5 +1,3 @@
-# dev API – commands
-
 In this page you'll find documentation regarding command registration, context generation & management, as well as some
 other helper functions that were solely designed to go hand-in-hand with commands.
 
