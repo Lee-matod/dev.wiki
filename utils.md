@@ -1,5 +1,3 @@
-# dev API – utils
-
 These are some utility functions and classes that didn't fall under any other category, so they were placed here 
 (much like a miscellaneous section of this documentation).
 
