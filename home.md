@@ -17,10 +17,11 @@ from discord.ext import commands
 
 
 class MyDevCog(Root):
-    #  The 'parent' keyword argument is optional. If you don't set it, it will mean that the cog loader 
-    #  should treat the command as if it is part of the 'Dev' cog, but it is not a subcommand of 'dev'.
-    #  For the purpose of this example though, we are going to be adding these custom commands as subcommands
-    #  of 'dev'.
+    #  The 'parent' keyword argument is optional. If you don't set it, 
+    #  it will mean that the cog loader should treat the command as if 
+    #  it is part of the 'Dev' cog, but it is not a subcommand of 'dev'.
+    #  For the purpose of this example though, we are going to be adding 
+    #  these custom commands as subcommands of 'dev'.
 
     @root.group(name="custom_group", parent="dev", invoke_without_command=True)
     async def my_custom_group(self, ctx: commands.Context) -> None:
@@ -46,13 +47,16 @@ import discord
 from discord.ext import commands
 
 intents = discord.Intents.default()
-intents.message_content = True  # Required to able to use message/prefix commands. Alternatively, set the bot's prefix to its mention.
+#  Message content intent is required to able to use message/prefix commands. 
+#  Alternatively, set the bot's prefix to its mention.
+intents.message_content = True
 bot = commands.Bot(command_prefix="?", intents=intents)
 
 
 @bot.event
 async def setup_hook():
-    #  When adding **other custom commands**, the order in which you load the extension does not matter.
+    #  When adding **other custom commands**, the order in which you 
+    #  load the extension does not matter.
     await bot.load_extension("cog")
     await bot.load_extension("dev")
 
