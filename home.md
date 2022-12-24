@@ -5,3 +5,61 @@ In this page, you'll find some example use cases of every feature and command, a
 [api wiki](https://github.com/Lee-matod/dev/wiki/api) – Classes and functions that you can use anywhere, regardless if you use the extension as a cog.  
 [commands wiki](https://github.com/Lee-matod/dev/wiki/commands) – Public classes that are used for registering the various commands included in this extension.  
 [utils wiki](https://github.com/Lee-matod/dev/wiki/utils) – Other helper classes and functions that didn't fall under any other category.
+
+## FAQ
+### Can I add my own commands?
+Yes! This extension is fully extendable. To create your own cogs, you must use [Root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassrootbot) instead of [discord.ext.commands.Cog](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Cog) as the cog's parent class, and use [root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassroot) to register your commands. Apart from that, it is as simple as creating any other extension.  
+**Note:** When creating subcommands, do not do `@parent_command.command()` (like you would using normal commands) as this decorator does not exist. Instead, use `@root.command(...)` and set the `parent` key word argument to the fully qualified name of the parent command.
+```python
+#  cog.py
+from dev import Root, root
+from discord.ext import commands
+
+
+class MyDevCog(Root):
+    #  The 'parent' keyword argument is optional. If you don't set it, it will mean that the cog loader 
+    #  should treat the command as if it is part of the 'Dev' cog, but it is not a subcommand of 'dev'.
+    #  For the purpose of this example though, we are going to be adding these custom commands as subcommands
+    #  of 'dev'.
+
+    @root.group(name="custom_group", parent="dev", invoke_without_command=True)
+    async def my_custom_group(self, ctx: commands.Context) -> None:
+        await ctx.send("This is a custom group!")
+
+    @root.command(name="custom_subcommand", parent="dev custom_group")
+    async def my_custom_subcommand(self, ctx: commands.Context) -> None:
+        await ctx.send("This is a custom subcommand!")
+
+    @root.command(name="custom_command", parent="dev")
+    async def my_custom_command(self, ctx: commands.Context) -> None:
+        await ctx.send("This is a custom command!")
+
+
+#  This part is mandatory just like with any other cog.
+async def setup(bot: commands.Bot) -> None:
+    await bot.add_cog(MyDevCog(bot))
+```
+Once you have created your custom cog, you have to load it like you would with any other extension.
+```python
+#  __main__.py
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True  # Required to able to use message/prefix commands. Alternatively, set the bot's prefix to its mention.
+bot = commands.Bot(command_prefix="?", intents=intents)
+
+
+@bot.event
+async def setup_hook():
+    #  When adding **other custom commands**, the order in which you load the extension does not matter.
+    await bot.load_extension("cog")
+    await bot.load_extension("dev")
+
+
+bot.run("[token]")
+```
+Congratulations! You have your very own custom command. You can now access these commands by running `?dev custom_command`, `?dev custom_group`, or `?dev custom_group custom_subcommand`.  
+This also means that all 3 custom commands are bound to the owner-only check.
+
+This is also compatible with the [discord.ext.commands](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html) framework.
