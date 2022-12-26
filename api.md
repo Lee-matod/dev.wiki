@@ -193,7 +193,7 @@ with this paginator. This is the result of the user ID or object that was passed
 
 ***
 
-### `class` dev.pagination.Paginator(paginator_type, *, prefix="\`\`\`", suffix="\`\`\`", max_size=2000, linesep="\n")
+### `class` dev.pagination.Paginator()
 A [discord.ext.commands.Paginator](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Paginator) 
 wrapper.
 
@@ -226,7 +226,7 @@ remain as keyword arguments.
 This replaces the token of the bot with '[token]' and converts any instances of a virtual variable's value back to
 its respective key. 
 
-If the response type is set to :class:`InteractionResponseType.MODAL`, then the first argument passed to `args` 
+If the response type is set to InteractionResponseType.MODAL, then the first argument passed to `args` 
 should be the modal that should be sent.
 #### See Also
 [discord.InteractionResponse.send_message](https://discordpy.readthedocs.io/en/stable/interactions/api.html#discord.InteractionResponse.send_message), [discord.InteractionResponse.edit_message](https://discordpy.readthedocs.io/en/stable/interactions/api.html#discord.InteractionResponse.edit_message)
@@ -278,3 +278,22 @@ Tuple[[discord.Message](https://discordpy.readthedocs.io/en/latest/api.html#disc
 #### Raises
 - [IndexError](https://docs.python.org/3/library/exceptions.html#IndexError) – `content` exceeded the 2000-character limit, 
 and `view` did not permit pagination to work due to the amount of components it included.
+
+​
+​
+## interpreters
+
+In addition to providing helper functions and classes, this extension also includes a public API of interpreters.
+As of right now, the only interpreters that are available are Python and system shell evaluators.
+
+***
+
+### `class` *async for ... in* dev.interpreters.Execute(code, global_locals, args)
+Evaluate and execute Python code.
+
+If the last couple of lines are expressions, yields are automatically prepended.
+
+#### Parameters
+- code([str](https://docs.python.org/3/library/stdtypes.html#str)) – The code that should be evaluated and executed.
+- global_locals([GlobalLocals](https://github.com/Lee-matod/dev/wiki/utils#class-devhandlersgloballocals__globalsnone-__localsnone-)) – The scope that will get updated once the given code has finished executing.
+- args(Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]) – An additional mapping of values that will be forwarded to the scope of the evaluation.
