@@ -1,3 +1,9 @@
-Foo
-Bar
-Bonk
+* [home](https://github.com/Lee-matod/dev/wiki)
+  * [faq](https://github.com/Lee-matod/dev/wiki#faq)
+* [api](https://github.com/Lee-matod/dev/wiki/api)
+  * [converters](https://github.com/Lee-matod/dev/wiki/api#converters)
+  * [interactions](https://github.com/Lee-matod/dev/wiki/api#discord-interactions)
+* [commands](https://github.com/Lee-matod/dev/wiki/commands)
+  * [registration](https://github.com/Lee-matod/dev/wiki/commands#command-registration)
+  * [cogs](https://github.com/Lee-matod/dev/wiki/commands#cogs)
+* [utils](https://github.com/Lee-matod/dev/wiki/utils)
