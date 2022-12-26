@@ -3,6 +3,7 @@
 * [api](https://github.com/Lee-matod/dev/wiki/api)
   * [converters](https://github.com/Lee-matod/dev/wiki/api#converters)
   * [interactions](https://github.com/Lee-matod/dev/wiki/api#discord-interactions)
+  * [interpreters](https://github.com/Lee-matod/dev/wiki/api#interpreters)
 * [commands](https://github.com/Lee-matod/dev/wiki/commands)
   * [registration](https://github.com/Lee-matod/dev/wiki/commands#command-registration)
   * [cogs](https://github.com/Lee-matod/dev/wiki/commands#cogs)
