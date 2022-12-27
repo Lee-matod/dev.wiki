@@ -317,11 +317,11 @@ async for expr in Execute(code, GlobalLocals(), {}):
 ### `class` *with* dev.interpreters.Process(session, cwd, cmd, /)
 A class that wraps a [subprocess.Popen](https://docs.python.org/3/library/subprocess.html#subprocess.Popen) process
 
-It is not recommended to instantiate this class. You should instead get an instance through :meth:`ShellSession.\_\_call\_\_`.
+It is not recommended to instantiate this class. You should instead get an instance through [ShellSession.\_\_call\_\_](https://github.com/Lee-matod/dev/wiki/api#__call__script).
 It is also recommended to use this class as a context manager to ensure proper process killing handling.
 
 #### Parameters
-- session(:class:`ShellSession`) – The current session that this process will be bound to.
+- session([ShellSession](https://github.com/Lee-matod/dev/wiki/api#class-devinterpretersshellsession)) – The current session that this process will be bound to.
 - cwd([str](https://docs.python.org/3/library/stdtypes.html#str)) – The current working directory that this process will be in.
 - cmd([str](https://docs.python.org/3/library/stdtypes.html#str)) – The command that should get executed in a subprocess.
 
@@ -346,7 +346,7 @@ This list is dynamically populated and exhausted, so it shouldn't be directly ac
 > ### get_next_line()
 > Tries to get the output of the subprocess within a 60-second time frame.
 >
-> You should let this function get called automatically by :meth:`run_until_complete`.
+> You should let this function get called automatically by [run_until_complete](https://github.com/Lee-matod/dev/wiki/api#await-run_until_completecontextnone---firstfalse).
 > #### Returns
 > [str](https://docs.python.org/3/library/stdtypes.html#str) – The current lines that were outputted by the subprocess.
 > #### Raises
@@ -362,7 +362,7 @@ This list is dynamically populated and exhausted, so it shouldn't be directly ac
 A system shell session.
 
 To create a process, you must call an instance of this class with the command that you want to execute.
-This will return a :class:`Process` object which you can use inside a context manager to handle the subprocess.  
+This will return a [Process](https://github.com/Lee-matod/dev/wiki/api#class-with-devinterpretersprocesssession-cwd-cmd-) object which you can use inside a context manager to handle the subprocess.  
 It is recommended that you always use the process class inside a context manager so that it can be properly handled.
 #### Attributes
 - cwd([str](https://docs.python.org/3/library/stdtypes.html#str)) – The current working directory of this session. Defaults to the current working directory of the program.
@@ -395,15 +395,15 @@ print(result)  # If on a unix system, it will print Desktop as your current work
 > #### Parameters
 > - script([str](https://docs.python.org/3/library/stdtypes.html#str)) – The command that should be executed in the subprocess.
 > #### Returns
-> :class:`Process` – The process that wraps the executed command.
+> [Process](https://github.com/Lee-matod/dev/wiki/api#class-with-devinterpretersprocesssession-cwd-cmd-) – The process that wraps the executed command.
 > #### Raises
 > - [ConnectionRefusedError](https://docs.python.org/3/library/exceptions.html?highlight=timeouterror#ConnectionRefusedError) – The current session has already been terminated.
 
 > ### format_process(p, /)
-> Similar to :meth:`add_line`, only that this should be called once.
+> Similar to [add_line](https://github.com/Lee-matod/dev/wiki/api#add_lineline), only that this should be called once.
 > This method starts the session's interface, therefore it should only be called once the first command is executed.
 > #### Parameters
-> - p(:class:`Process`) – The first process of the session.
+> - p([Process](https://github.com/Lee-matod/dev/wiki/api#class-with-devinterpretersprocesssession-cwd-cmd-)) – The first process of the session.
 > #### Returns
 > [str](https://docs.python.org/3/library/stdtypes.html#str) – The full formatted message.
 
@@ -415,14 +415,14 @@ print(result)  # If on a unix system, it will print Desktop as your current work
 > [str](https://docs.python.org/3/library/stdtypes.html#str) – The full formatted message.
 
 > ### set_exit_message(msg, /)
-> This is a shorthand to :meth:`add_line` followed by setting :attr:`terminated` to `True`.
+> This is a shorthand to [add_line](https://github.com/Lee-matod/dev/wiki/api#add_lineline) followed by setting [terminated](https://github.com/Lee-matod/dev/wiki/api#property-terminated) to `True`.
 > #### Parameters
 > - msg([str](https://docs.python.org/3/library/stdtypes.html#str)) – The last message that should get added to the interface of the current session.
 > #### Returns
 > [str](https://docs.python.org/3/library/stdtypes.html#str) – The full formatted message.
 
 > ### `property` paginator
-> Optional[:class:`Paginator`] – The current paginator instance that is being used for this session, if any.
+> Optional[[Paginator](https://github.com/Lee-matod/dev/wiki/api#class-devpaginationpaginator)] – The current paginator instance that is being used for this session, if any.
 
 > ### `property` terminated
 > [bool](https://docs.python.org/3/library/functions.html#bool) –  Whether this session has been terminated.
