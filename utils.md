@@ -10,9 +10,11 @@ Allows variables to be stored within a class instance, instead of a global scope
 variables. Acts the same way as [globals](https://docs.python.org/3/library/functions.html#globals). Defaults to `None`
 - __locals(Optional[Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]) – Local scope variables. 
 Acts the same way as [locals](https://docs.python.org/3/library/functions.html#locals). Defaults to `None`
+#### Notes
+When getting items, the global scope is prioritized over the local scope.
 > ### Supported Operations
 >> #### bool(x)
->> Whether both global and local dictionaries are empty.
+>> Whether both global and local dictionaries are not empty.
 >> #### len(x)
 >> Returns the added length of both global and local dictionaries.
 >> #### del x[y]
@@ -20,7 +22,7 @@ Acts the same way as [locals](https://docs.python.org/3/library/functions.html#l
 >> Raises [KeyError](https://docs.python.org/3/library/exceptions.html#KeyError) if no global or local variable was 
 >> found
 >> #### x[y]
->> Gets the global and/or local value of `y`.  
+>> Gets the global or local value of `y`.  
 >> Raises [KeyError](https://docs.python.org/3/library/exceptions.html#KeyError) if no global or local variable was 
 >> found
 
@@ -38,14 +40,12 @@ Acts the same way as [locals](https://docs.python.org/3/library/functions.html#l
 > ### items()
 > Returns a tuple of all global and local scopes with their respective key-value pairs.
 > #### Returns
-> Tuple[Tuple[[str](https://docs.python.org/3/library/stdtypes.html#str), ...], List[Any, ...]] – A joined tuple of 
-> global and local variables from the current scope.
+> Tuple[Tuple[Any, Any], ...] – A joined tuple of global and local variables from the current scope.
  
 > ### keys()
 > Returns a tuple of keys of all global and local scopes.
 > #### Returns
-> Tuple[Tuple[[str](https://docs.python.org/3/library/stdtypes.html#str), ...], Tuple[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]] – 
-> A tuple containing the list of global and local keys from the current scope.
+> Tuple[Any, ...] – A tuple containing the list of global and local keys from the current scope.
  
 > ### update(__new_globals=None, __new_locals=None, /)
 > Update the current instance of variables with new ones.
@@ -58,8 +58,7 @@ Acts the same way as [locals](https://docs.python.org/3/library/functions.html#l
 > ### values()
 > Returns a tuple of values of all global and local scopes.
 > #### Returns
-> Tuple[Tuple[Any, ...], Tuple[Any, ...]] – A tuple containing the list of global and local values from the current 
-> scope.
+> Tuple[Any, ...] – A tuple containing the list of global and local values from the current scope.
 
 ***
 
@@ -82,12 +81,15 @@ values.
 
 ***
 
-### *await* dev.utils.functs.generate_ctx(ctx, author, channel, **kwargs)
+### *await* dev.utils.functs.generate_ctx(ctx, **kwargs)
 Create a custom context with changeable attributes.
 #### Parameters
 - ctx([discord.ext.commands.Context](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Context)) – 
 The invocation context in which the command was invoked.
 - kwargs – Any attributes that the generated context should have.
+#### Notes
+When specifying a new guild, it may not always get updated. This is mainly controlled by the message's text channel.  
+There might be a few other really specific cases in which it may not get updated.
 #### Returns
 [discord.ext.commands.Context](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Context) – 
 A newly created context with the given attributes.
