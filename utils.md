@@ -7,9 +7,9 @@ These are some utility functions and classes that didn't fall under any other ca
 Allows variables to be stored within a class instance, instead of a global scope or a dictionary.
 #### Parameters
 - __globals(Optional[Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]) – Global scope 
-variables. Acts the same way as [globals](https://docs.python.org/3/library/functions.html#globals). Defaults to `None`
+variables. Acts the same way as [globals](https://docs.python.org/3/library/functions.html#globals). Defaults to `None`.
 - __locals(Optional[Dict[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]) – Local scope variables. 
-Acts the same way as [locals](https://docs.python.org/3/library/functions.html#locals). Defaults to `None`
+Acts the same way as [locals](https://docs.python.org/3/library/functions.html#locals). Defaults to `None`.
 #### Notes
 When getting items, the global scope is prioritized over the local scope.
 > ### Supported Operations
