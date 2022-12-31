@@ -151,7 +151,7 @@ A [discord.ui.View](https://discordpy.readthedocs.io/en/latest/interactions/api.
 ### `class` dev.components.views.ModalSender(modal, /, author, **kwargs)
 A view that automatically creates a button that sends a modal.
 
-Subclass of :class:`AuthoredView`.
+Subclass of [AuthoredView](https://github.com/Lee-matod/dev/wiki/api#class-devcomponentsviewsauthoredviewauthor-components).
 #### Parameters
 - modal([discord.ui.Modal](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Modal)) – The modal that will be sent on interaction.
 - author(Union[types.User, [int](https://docs.python.org/3/library/functions.html#int)]) – The only user that is allowed to interact with this view.
