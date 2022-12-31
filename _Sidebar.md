@@ -1,10 +1,10 @@
 * [home](https://github.com/Lee-matod/dev/wiki)
   * [faq](https://github.com/Lee-matod/dev/wiki#faq)
-* [api](https://github.com/Lee-matod/dev/wiki/api)
-  * [converters](https://github.com/Lee-matod/dev/wiki/api#converters)
-  * [interactions](https://github.com/Lee-matod/dev/wiki/api#discord-interactions)
-  * [interpreters](https://github.com/Lee-matod/dev/wiki/api#interpreters)
-* [commands](https://github.com/Lee-matod/dev/wiki/commands)
-  * [registration](https://github.com/Lee-matod/dev/wiki/commands#command-registration)
-  * [cogs](https://github.com/Lee-matod/dev/wiki/commands#cogs)
+* **api**
+  * [converters](https://github.com/Lee-matod/dev/wiki/converters)
+  * [interactions](https://github.com/Lee-matod/dev/wiki/interactions)
+  * [interpreters](https://github.com/Lee-matod/dev/wiki/interpreters)
+* **commands**
+  * [registration](https://github.com/Lee-matod/dev/wiki/registrations)
+  * [cogs](https://github.com/Lee-matod/dev/wiki/cogs)
 * [utils](https://github.com/Lee-matod/dev/wiki/utils)
