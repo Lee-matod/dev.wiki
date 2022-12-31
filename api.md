@@ -139,6 +139,30 @@ These are all functions that directly interact in some way with Discord, either 
 
 ***
 
+### `class` dev.components.views.AuthoredView(author, *components)
+A [discord.ui.View](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.View) wrapper that automatically adds an owner-only interaction check.
+#### Parameters
+- author(Union[types.User, [int](https://docs.python.org/3/library/functions.html#int)]) – The only user that is allowed to interact with this view.
+- components([discord.ui.Item](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Item)) – Components that will be automatically added to the view.
+#### Attributes
+- author([int](https://docs.python.org/3/library/functions.html#int)) – The ID of the user that was passed to the constructor of this class.
+
+***
+### `class` dev.components.views.ModalSender(modal, /, author, **kwargs)
+A view that automatically creates a button that sends a modal.
+
+Subclass of :class:`AuthoredView`.
+#### Parameters
+- modal([discord.ui.Modal](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Modal)) – The modal that will be sent on interaction.
+- author(Union[types.User, [int](https://docs.python.org/3/library/functions.html#int)]) – The only user that is allowed to interact with this view.
+- kwargs(Any) – Attributes that will be forwarded to the constructor of [discord.ui.Button](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Button).
+#### Attributes
+- modal([discord.ui.Modal](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Modal)) – The modal that was passed to the constructor of this class.
+#### Methods
+- sender([discord.ui.Button](https://discordpy.readthedocs.io/en/latest/interactions/api.html#discord.ui.Button)) – The button that handles sending the given modal.
+
+***
+
 ### `class` *async with* dev.handlers.ExceptionHandler(message, /, on_error=None, *, save_traceback=False)
 Handle any exceptions in an async context manager. 
 If any exceptions are raised during the process' lifetime, the bot will try to add reactions depending on the exception value.
