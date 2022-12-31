@@ -1,15 +1,29 @@
 Welcome to the dev wiki!  
-In this page, you'll find some example use cases of every feature and command, a Frequently Asked Questions tab, and what each other page is about.
+In this page, you'll find some example use cases of every feature and command, a Frequently Asked Questions tab, and
+what each other page is about.
 
 ## documentation
-[api wiki](https://github.com/Lee-matod/dev/wiki/api) – Classes and functions that you can use anywhere, regardless if you use the extension as a cog.  
-[commands wiki](https://github.com/Lee-matod/dev/wiki/commands) – Public classes that are used for registering the various commands included in this extension.  
-[utils wiki](https://github.com/Lee-matod/dev/wiki/utils) – Other helper classes and functions that didn't fall under any other category.
+
+[api wiki](https://github.com/Lee-matod/dev/wiki/api) – Classes and functions that you can use anywhere, regardless if
+you use the extension as a cog.  
+[commands wiki](https://github.com/Lee-matod/dev/wiki/commands) – Public classes that are used for registering the
+various commands included in this extension.  
+[utils wiki](https://github.com/Lee-matod/dev/wiki/utils) – Other helper classes and functions that didn't fall under
+any other category.
 
 ## FAQ
+
 ### Can I add my own commands?
-Yes! This extension is fully extendable. To create your own cogs, you must use [Root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassrootbot) instead of [discord.ext.commands.Cog](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Cog) as the cog's parent class, and use [root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassroot) to register your commands. Apart from that, it is as simple as creating any other extension.  
-**Note:** When creating subcommands, do not do `@parent_command.command()` (like you would using normal commands) as this decorator does not exist. Instead, use `@root.command(...)` and set the `parent` key word argument to the fully qualified name of the parent command.
+
+Yes! This extension is fully extendable. To create your own cogs, you must
+use [Root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassrootbot) instead
+of [discord.ext.commands.Cog](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html#discord.ext.commands.Cog)
+as the cog's parent class, and use [root](https://github.com/Lee-matod/dev/wiki/commands#class-devutilsbaseclassroot) to
+register your commands. Apart from that, it is as simple as creating any other extension.  
+**Note:** When creating subcommands, do not do `@parent_command.command()` (like with normal commands) as this decorator
+does not exist. Instead, use `@root.command(...)` and set the `parent` key word argument to the fully qualified name of
+the parent command.
+
 ```python
 #  cog.py
 from dev import Root, root
@@ -40,14 +54,16 @@ class MyDevCog(Root):
 async def setup(bot: commands.Bot) -> None:
     await bot.add_cog(MyDevCog(bot))
 ```
+
 Once you have created your custom cog, you have to load it like you would with any other extension.
+
 ```python
 #  __main__.py
 import discord
 from discord.ext import commands
 
 intents = discord.Intents.default()
-#  Message content intent is required to able to use message/prefix commands. 
+#  Message content intent is required to be able to use message/prefix commands. 
 #  Alternatively, set the bot's prefix to its mention.
 intents.message_content = True
 bot = commands.Bot(command_prefix="?", intents=intents)
@@ -63,7 +79,10 @@ async def setup_hook():
 
 bot.run("[token]")
 ```
-Congratulations! You have your very own custom command. You can now access these commands by running `?dev custom_command`, `?dev custom_group`, or `?dev custom_group custom_subcommand`.  
+
+Congratulations! You have your very own custom command. You can now access these commands by
+running `?dev custom_command`, `?dev custom_group`, or `?dev custom_group custom_subcommand`.  
 This also means that all 3 custom commands are bound to the owner-only check.
 
-This is also compatible with the [discord.ext.commands](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html) framework.
+This is also compatible with
+the [discord.ext.commands](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html) framework.
