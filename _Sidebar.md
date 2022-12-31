@@ -4,7 +4,7 @@
   * [converters](https://github.com/Lee-matod/dev/wiki/converters)
   * [interactions](https://github.com/Lee-matod/dev/wiki/interactions)
   * [interpreters](https://github.com/Lee-matod/dev/wiki/interpreters)
-* **commands**
+* [commands](https://github.com/Lee-matod/dev/wiki/commands)
   * [registration](https://github.com/Lee-matod/dev/wiki/registrations)
   * [cogs](https://github.com/Lee-matod/dev/wiki/cogs)
 * [utils](https://github.com/Lee-matod/dev/wiki/utils)
