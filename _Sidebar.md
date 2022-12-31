@@ -1,6 +1,6 @@
 * [home](https://github.com/Lee-matod/dev/wiki)
   * [faq](https://github.com/Lee-matod/dev/wiki#faq)
-* **api**
+* [api](https://github.com/Lee-matod/dev/wiki/api)
   * [converters](https://github.com/Lee-matod/dev/wiki/converters)
   * [interactions](https://github.com/Lee-matod/dev/wiki/interactions)
   * [interpreters](https://github.com/Lee-matod/dev/wiki/interpreters)
