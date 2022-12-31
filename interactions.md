@@ -1,5 +1,3 @@
-## interactions
-
 These are all functions that directly interact in some way with Discord, either by sending or handling messages, or
 reacting.
 
