@@ -86,3 +86,64 @@ This also means that all 3 custom commands are bound to the owner-only check.
 
 This is also compatible with
 the [discord.ext.commands](https://discordpy.readthedocs.io/en/latest/ext/commands/api.html) framework.
+
+### Can I override a root command?
+
+Sure can do! The steps are pretty similar on adding custom commands too. You just have to make sure that you load your
+custom cog with the override *after* you load the dev extension, otherwise your commands won't get overridden.  
+To override a command, you just have to copy the qualified name and use it as your command's name.
+
+```python
+#  cog.py
+from dev import Root, root
+from discord.ext import commands
+
+
+class MyDevCog(Root):
+    #  Be careful what type of command you use when overriding commands.
+    #  If you use `root.command` with an expected group command, you will
+    #  get an error!
+
+    #  We are going to override the root command here:
+    @root.group(name="dev", invoke_without_command=True)
+    async def my_custom_group(self, ctx: commands.Context) -> None:
+        await ctx.send("No more system information for you!")
+
+    #  And let's override the 'dev override command' command.
+    @root.command(name="command", parent="dev override")
+    async def my_custom_subcommand(self, ctx: commands.Context) -> None:
+        await ctx.send("Well this is ironic... can't override commands anymore!")
+
+
+#  This part is mandatory just like with any other cog.
+async def setup(bot: commands.Bot) -> None:
+    await bot.add_cog(MyDevCog(bot))
+```
+
+Now that we have overridden a few root commands, we can load the extension in our main file.
+
+```python
+#  __main__.py
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+#  Message content intent is required to be able to use message/prefix commands. 
+#  Alternatively, set the bot's prefix to its mention.
+intents.message_content = True
+bot = commands.Bot(command_prefix="?", intents=intents)
+
+
+@bot.event
+async def setup_hook():
+    #  REMEMBER! When overriding commands, you must **always**
+    #  load the custom cog **after** you load the dev extension.
+    #  This is due to how subclassing and registering works.
+    await bot.load_extension("dev")
+    await bot.load_extension("cog")
+
+
+bot.run("[token]")
+```
+
+Congratulations, you have your very own `dev` and `dev override command` commands!
