@@ -1,5 +1,3 @@
-# cogs
-
 ### `class` dev.utils.baseclass.Root(bot)
 
 A cog subclass that implements a global check and some default functionality that the dev extension should have.
