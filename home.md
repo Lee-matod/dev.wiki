@@ -153,7 +153,7 @@ class MyRootPython(RootPython):
 
 
 async def setup(bot: commands.Bot) -> None:
-    await bot.add_cog(RootPython(bot))
+    await bot.add_cog(MyRootPython(bot))
 ```
 
 Now that we have overridden a few root commands and added some extra implementation, we can load the extension in our
