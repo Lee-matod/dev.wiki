@@ -94,7 +94,7 @@ custom cog with the override *after* you load the dev extension, otherwise your 
 To override a command, you just have to copy the qualified name and use it as your command's name.
 
 ```python
-#  cog.py
+#  override.py
 from dev import Root, root
 from discord.ext import commands
 
@@ -104,7 +104,9 @@ class MyDevCog(Root):
     #  If you use `root.command` with an expected group command, you will
     #  get an error!
 
-    #  We are going to override the root command here:
+    #  We are going to override the root command here.
+    #  Remember that if we don't set `invoke_without_command`,
+    #  this command will be invoked when using its subcommands.
     @root.group(name="dev", invoke_without_command=True)
     async def my_custom_group(self, ctx: commands.Context) -> None:
         await ctx.send("No more system information for you!")
@@ -114,13 +116,48 @@ class MyDevCog(Root):
     async def my_custom_subcommand(self, ctx: commands.Context) -> None:
         await ctx.send("Well this is ironic... can't override commands anymore!")
 
-
 #  This part is mandatory just like with any other cog.
 async def setup(bot: commands.Bot) -> None:
     await bot.add_cog(MyDevCog(bot))
 ```
 
-Now that we have overridden a few root commands, we can load the extension in our main file.
+Maybe you still need the default functionality of a command, but just want to add a bit of logging. Wait! don't copy and
+paste the implementation of the command. Instead, subclass the Root cog of the command, and override the method of the
+command.  
+Root cogs are not documented, so if for whatever reason you want to do this, you will have to look for the name of the
+class yourself. Root commands aren't registered in `dev.__all__` either, so you have to get them through the module.  
+Each module is inside a package that includes the cogs in their respective `__all__` (except for `dev.__main__`), so you
+can use either the full namespace, or just the package namespace.
+
+```python
+#  new_python.py
+import logging
+
+from dev import root
+from dev.experimental import RootPython
+#  from dev.experimental.python import RootPython  # Can also use the full namespace
+from discord.ext import commands
+
+_log = logging.getLogger(__name__)
+
+
+class MyRootPython(RootPython):
+    #  Since we are technically just overriding a method,
+    #  the name of the method should be exactly the same.
+    
+    @root.command(name="python", parent="dev", aliases=["py"])
+    async def root_python(self, ctx: commands.Context, *, code: str) -> None:
+        _log.info("Command 'dev python' called by %s", ctx.author)
+        await super().root_python(ctx, code=code)
+        _log.info("Command 'dev python' finished executing")
+
+
+async def setup(bot: commands.Bot) -> None:
+    await bot.add_cog(RootPython(bot))
+```
+
+Now that we have overridden a few root commands and added some extra implementation, we can load the extension in our
+main file.
 
 ```python
 #  __main__.py
@@ -140,10 +177,11 @@ async def setup_hook():
     #  load the custom cog **after** you load the dev extension.
     #  This is due to how subclassing and registering works.
     await bot.load_extension("dev")
-    await bot.load_extension("cog")
+    await bot.load_extension("override")
+    await bot.load_extension("new_python")
 
 
 bot.run("[token]")
 ```
 
-Congratulations, you have your very own `dev` and `dev override command` commands!
+Congratulations, you have your very own `dev`, `dev python|py` and `dev override command` commands!
