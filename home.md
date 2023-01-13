@@ -45,6 +45,7 @@ async def example(
 After syncing this command with Discord, I will invoke it using the `dev exec` command.
 
 ![Lee_ executing ?dev exec /example in discord](https://user-images.githubusercontent.com/89663192/212227121-8b8e28a8-1613-41d1-b6ae-6d09be68edf3.png)
+
 <small>Removed timestamps to make image clearer</small>
 
 The first thing that you might notice when viewing this image, is that the order of the parameters does not matter, and
