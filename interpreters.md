@@ -1,5 +1,3 @@
-# interpreters
-
 In addition to providing helper functions and classes, this extension also includes a public API of interpreters.
 As of right now, the only interpreters that are available are Python and system shell evaluators.
 
